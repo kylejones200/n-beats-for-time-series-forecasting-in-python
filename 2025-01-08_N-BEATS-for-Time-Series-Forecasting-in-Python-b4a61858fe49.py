@@ -7,12 +7,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from darts import TimeSeries
 from darts.models import NBEATSModel
 from data_io import read_csv
 from sklearn.metrics import mean_absolute_error
 from sklearn.model_selection import TimeSeriesSplit
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(
@@ -29,8 +30,6 @@ logging.basicConfig(
 # MAPE: 10.35%
 # RMSE: 6.34
 # MAE: 5.69
-
-signalplot.apply(font_family="serif")
 
 
 @dataclass
@@ -103,7 +102,7 @@ def main(plot: bool = False):
         if y_pred is not None:
             y_pred.plot(label="N-BEATS last fold")
         plt.legend()
-        signalplot.save("eia_nbeats_last_fold.png")
+        plt.savefig("eia_nbeats_last_fold.png")
 
 
 if __name__ == "__main__":
